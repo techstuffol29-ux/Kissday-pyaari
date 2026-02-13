@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Kiss Day ❤️</title>
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- GLOBAL RESET & VARIABLES --- */
+        :root {
+            --primary: #ff0844;
+            --secondary: #ffb199;
+            --glass: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --text-glow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(-45deg, #d31027, #ea384d, #ff0844, #ffb199);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- BACKGROUND PARTICLES --- */
+        .particles {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -50px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 0.8; }
+            100% { transform: translateY(-110vh) scale(0); opacity: 0; }
+        }
+
+        /* --- HEARTBEAT LOADER --- */
+        #loader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom right, #960018, #ff0844);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .heart-beat-icon {
+            font-size: 80px;
+            color: white;
+            filter: drop-shadow(0 0 20px rgba(255,255,255,0.6));
+            animation: heartBeat 1.2s infinite;
+        }
+
+        .loader-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            margin-top: 20px;
+            letter-spacing: 2px;
+            animation: pulseText 2s infinite;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.3); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- MAIN GLASS CARD --- */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 420px;
+            perspective: 1000px;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            text-align: center;
+            display: none; /* Controlled by JS */
+            flex-direction: column;
+            align-items: center;
+            transform-style: preserve-3d;
+            animation: cardEnter 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes cardEnter {
+            from { opacity: 0; transform: translateY(50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2 {
+            font-family: 'Great Vibes', cursive;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+            margin-bottom: 15px;
+        }
+
+        h1 { font-size: 3.5rem; line-height: 1.2; }
+        h2 { font-size: 2.5rem; color: #ffebee; }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #f0f0f0;
+            font-weight: 500;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            background: white;
+            color: #d31027;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .btn:active { transform: scale(0.95); }
+        .btn:hover { 
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5); 
+            transform: translateY(-3px);
+        }
+
+        /* --- GALLERY (STEP 3) --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .gallery-item {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 2px solid rgba(255,255,255,0.8);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover { transform: scale(1.05); z-index: 2; }
+
+        /* --- FINAL IMAGE (STEP 5) --- */
+        .final-wrapper {
+            width: 100%;
+            border-radius: 20px;
+            padding: 5px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            transform: rotate(-2deg);
+            animation: floatImage 4s ease-in-out infinite;
+        }
+
+        .final-img {
+            width: 100%;
+            display: block;
+            border-radius: 15px;
+        }
+
+        @keyframes floatImage {
+            0%, 100% { transform: rotate(-2deg) translateY(0); }
+            50% { transform: rotate(-2deg) translateY(-10px); }
+        }
+
+        /* --- CREDIT --- */
+        .credit {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.8);
+            font-weight: 700;
+            letter-spacing: 1px;
+            z-index: 100;
+            text-shadow: 0 0 10px white, 0 0 20px #ff00de;
+            animation: glowCredit 2s infinite alternate;
+        }
+
+        @keyframes glowCredit {
+            from { text-shadow: 0 0 5px white; }
+            to { text-shadow: 0 0 15px white, 0 0 25px #ff416c; }
+        }
+
+        /* --- UTILS --- */
+        .hidden { display: none !important; }
+        .emoji-float { font-size: 3rem; margin-bottom: 15px; animation: bounce 2s infinite; display: block; }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- AUDIO (Hidden) -->
+    <audio id="bgMusic" loop>
+        <source src="https://files.catbox.moe/y6ntl6.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- BACKGROUND PARTICLES -->
+    <div class="particles" id="particles"></div>
+
+    <!-- CREDIT -->
+    <div class="credit">Made By ~ RAKESH</div>
+
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="heart-beat-icon"><i class="fas fa-heart"></i></div>
+        <div class="loader-text">Loading Love...</div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        
+        <!-- STEP 0: START -->
+        <div class="card" id="step0">
+            <span class="emoji-float"></span>
+            <h1>Hey Ganga ❤️</h1>
+            <p>A magical premium experience designed just for you.<br>Turn up your volume.</p>
+            <button class="btn" onclick="startJourney()">Start Journey</button>
+        </div>
+
+        <!-- STEP 1: MESSAGE -->
+        <div class="card" id="step1">
+            <span class="emoji-float">✨</span>
+            <h2> Pyaari ❤️ </h2>
+            <p>I will not just kiss your lips, I'll kiss the scars you hide, the fears you don't talk about, the wounds you pretend don't hurt anymore. I'll kiss the parts of you that feel "unlovable," the insecurities you fight alone. Because loving you isn't just about the pretty parts, it's about choosing all of you, every day.</p>
+            <button class="btn" onclick="nextStep(2)">Feel The Magic <i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <!-- STEP 2: SURPRISE -->
+        <div class="card" id="step2">
+            <span class="emoji-float">🫣</span>
+            <h2>Close Your Eyes...</h2>
+            <p> Every kiss from you makes my world a little more beautiful.
+When you’re close to me, time feels like it stops… And when you kiss me, it feels like the whole world was made just for us. You are my peace, my smile, and my favorite habit.” 💋✨<br><br>Ready for a glimpse of our beautiful memories?</p>
+            <button class="btn" onclick="nextStep(3)">Open Eyes <i class="fas fa-heart"></i></button>
+        </div>
+
+        <!-- STEP 3: GALLERY -->
+        <div class="card" id="step3">
+            <h2>Our Moments</h2>
+            <div class="gallery-grid">
+                <!-- Exact 4 images as requested -->
+                <img src="https://i.postimg.cc/DzK94zhT/file_0000000002e4720b94b961f744fd1a92.png" class="gallery-item" alt="Memory 1">
+                <img src="https://i.postimg.cc/Hk5GLyf2/file_00000000a85c720b972b07e488f84019.png" class="gallery-item" alt="Memory 2">
+                <img src="https://i.postimg.cc/t4P0gxKy/file_00000000d914720bb4ebf9ed69c5ab38_(1).png" class="gallery-item" alt="Memory 3">
+                <img src="https://i.postimg.cc/rpLBRpTq/file_00000000e374720b93bb94f620ca46d0.png" class="gallery-item" alt="Memory 4">
+            </div>
+            <button class="btn" onclick="nextStep(4)">Next <i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <!-- STEP 4: PROMISE -->
+        <div class="card" id="step4">
+            <span class="emoji-float">♾️</span>
+            <h2>Forever Love</h2>
+            <p>A kiss is a silent promise: "I am yours, and you are mine."<br>Today, tomorrow, and forever.<br>Sending you a million virtual kisses.</p>
+            <button class="btn" onclick="nextStep(5)">See Final Surprise <i class="fas fa-gift"></i></button>
+        </div>
+
+        <!-- STEP 5: FINAL -->
+        <div class="card" id="step5">
+            <h1 style="font-size: 3rem;">Happy Kiss Day!</h1>
+            <div class="final-wrapper">
+                <img src="https://i.postimg.cc/289Yr1TN/Picsart-26-02-11-16-46-38-080.jpg" class="final-img" alt="Happy Kiss Day">
+            </div>
+            <p>You are my favorite feeling. ❤️</p>
+        </div>
+
+    </div>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+
+        // 1. Manage Loader
+        window.onload = function() {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    // Show first card with animation
+                    document.getElementById('step0').style.display = 'flex';
+                }, 800);
+            }, 2500); // Loader visible for 2.5 seconds
+            
+            createParticles();
+        };
+
+        // 2. Start Journey (Music + Transitions)
+        function startJourney() {
+            const audio = document.getElementById('bgMusic');
+            audio.volume = 0.8;
+            
+            // Try to play audio
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(error => {
+                    console.log("Audio Autoplay prevented by browser. User interaction required.");
+                });
+            }
+
+            changeStep('step0', 'step1');
+        }
+
+        // 3. Navigation System
+        function nextStep(stepNumber) {
+            const currentId = 'step' + (stepNumber - 1);
+            const nextId = 'step' + stepNumber;
+            changeStep(currentId, nextId);
+        }
+
+        function changeStep(hideId, showId) {
+            const currentCard = document.getElementById(hideId);
+            const nextCard = document.getElementById(showId);
+
+            // Exit animation
+            currentCard.style.animation = 'fadeOutUp 0.6s forwards';
+            
+            setTimeout(() => {
+                currentCard.style.display = 'none';
+                nextCard.style.display = 'flex';
+                nextCard.style.animation = 'cardEnter 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards';
+            }, 500);
+        }
+
+        // 4. Premium Particle System (Floating Hearts/Orbs)
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 20;
+
+            for (let i = 0; i < particleCount; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particle');
+                
+                // Random Size
+                const size = Math.random() * 20 + 5;
+                p.style.width = `${size}px`;
+                p.style.height = `${size}px`;
+                
+                // Random Position
+                p.style.left = `${Math.random() * 100}%`;
+                
+                // Random Animation Speed & Delay
+                p.style.animationDuration = `${Math.random() * 5 + 5}s`;
+                p.style.animationDelay = `${Math.random() * 5}s`;
+                
+                container.appendChild(p);
+            }
+        }
+
+        // Add CSS for exit animation dynamically
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes fadeOutUp {
+                from { opacity: 1; transform: translateY(0); }
+                to { opacity: 0; transform: translateY(-50px); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+    </script>
+</body>
+</html>
